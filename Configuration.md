@@ -183,6 +183,45 @@ AutoApproveTools:1 = /^filesystem_list_/
 AutoDenyTools:0 = filesystem_move_*
 ```
 
+## Additional Configuration Options
+
+### Logging Configuration
+
+By default, the server logs with the `Information` level. You can adjust the logging level with a configuration.
+
+```ini
+# Set the default log level to warning
+[Logging:LogLevel]
+Default = Warning
+
+# Set the log level for the AgentMcp namespace to debug
+[Logging:LogLevel]
+AgentMcp = Debug
+```
+
+### HTTP Endpoint Configuration
+
+By default, the server listens on `http://localhost:5000`. You can change this for example with a configuration file or command-line argument.
+
+```ini
+[Server:Endpoints:Http]
+Url = http://0.0.0.0:1234
+
+# Note that you can also define multiple endpoints. The Http or MyAwesomeEndpoint section names are arbitrary, but must be unique.
+[Server:Endpoints:MyAwesomeEndpoint]
+Url = http://localhost:5678
+```
+
+You can also specify the endpoint(s) directly when starting the server. Use a semicolon (`;`) to separate multiple URLs.
+
+```bash
+agent-mcp http --config config.ini --urls "http://0.0.0.0:1234;http://localhost:5678"
+```
+
+For more advanced configuration options, please refer to the [official Kestrel documentation](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/endpoints).
+
+> **Note:** While the official Microsoft documentation uses `Kestrel` as the root configuration key, Agent MCP Server binds these settings to the `Server` key. When adapting examples from the official docs, simply replace `Kestrel` with `Server` in your configuration file.
+
 ## Configuration Methods
 
 ### INI Configuration
@@ -262,5 +301,5 @@ export Agents__coder__AutoApproveTools__0="filesystem_read_*"
 Similarly, you can pass individual settings directly when running the server. Use a colon (`:`) to define the configuration hierarchy on the fly.
 
 ```bash
-agent-mcp-server --config config.ini --Providers:my-openai:ApiKey "sk-your-openai-api-key"
+agent-mcp --config config.ini --Providers:my-openai:ApiKey "sk-your-openai-api-key"
 ```
