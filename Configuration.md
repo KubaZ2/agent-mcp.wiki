@@ -17,12 +17,12 @@ This section defines the connections to your LLM APIs. Because different provide
 
 Use this provider for OpenAI or APIs that are OpenAI-compatible (like LMStudio, vLLM, or specific local inference engines).
 
-| Option           | Required | Type   | Description                                                                 |
-|------------------|----------|--------|-----------------------------------------------------------------------------|
-| `Type`           | **Yes**  | string | Must be set to `openai`.                                                    |
-| `ApiKey`         | No       | string | The API key for authentication. Can be omitted for local no-auth endpoints. |
-| `Endpoint`       | No       | string | The base URL/endpoint for the API.                                          |
-| `TimeoutSeconds` | No       | double | HTTP client timeout in seconds for LLM requests (defaults to 1024s).        |
+| Option           | Required | Type   | Description                                                                  |
+|------------------|----------|--------|------------------------------------------------------------------------------|
+| `Type`           | **Yes**  | string | Must be set to `openai`.                                                     |
+| `ApiKey`         | No       | string | The API key for authentication. Can be omitted for local no-auth endpoints.  |
+| `Endpoint`       | No       | string | The base URL/endpoint for the API (defaults to `https://api.openai.com/v1`). |
+| `TimeoutSeconds` | No       | double | HTTP client timeout in seconds for LLM requests (defaults to `1024`).        |
 
 **Example:**
 ```ini
@@ -40,12 +40,12 @@ Endpoint = http://localhost:1234/v1
 
 Use this provider for Anthropic or APIs that are Anthropic-compatible.
 
-| Option           | Required | Type   | Description                                                                 |
-|------------------|----------|--------|-----------------------------------------------------------------------------|
-| `Type`           | **Yes**  | string | Must be set to `anthropic`.                                                 |
-| `ApiKey`         | No       | string | The API key for authentication. Can be omitted for local no-auth endpoints. |
-| `Endpoint`       | No       | string | The base URL/endpoint for the API if overriding the default.                |
-| `TimeoutSeconds` | No       | double | HTTP client timeout in seconds for LLM requests (defaults to 1024s).        |
+| Option           | Required | Type   | Description                                                                  |
+|------------------|----------|--------|------------------------------------------------------------------------------|
+| `Type`           | **Yes**  | string | Must be set to `anthropic`.                                                  |
+| `ApiKey`         | No       | string | The API key for authentication. Can be omitted for local no-auth endpoints.  |
+| `Endpoint`       | No       | string | The base URL/endpoint for the API (defaults to `https://api.anthropic.com`). |
+| `TimeoutSeconds` | No       | double | HTTP client timeout in seconds for LLM requests (defaults to `1024`).        |
 
 **Example:**
 ```ini
@@ -57,13 +57,13 @@ TimeoutSeconds = 60.5
 
 ### Ollama Provider
 
-Use this provider for local Ollama instances. Ollama supports passing additional dictionary options directly to the model.
+Use this provider for Ollama instances. Ollama supports passing additional dictionary options directly to the model.
 
 | Option           | Required | Type         | Description                                                                                                                                                                 |
 |------------------|----------|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Type`           | **Yes**  | string       | Must be set to `ollama`.                                                                                                                                                    |
 | `Endpoint`       | No       | string       | The URL to your Ollama instance (defaults to `http://127.0.0.1:11434`).                                                                                                     |
-| `TimeoutSeconds` | No       | double       | HTTP client timeout in seconds for LLM requests (defaults to 1024s).                                                                                                        |
+| `TimeoutSeconds` | No       | double       | HTTP client timeout in seconds for LLM requests (defaults to `1024`).                                                                                                       |
 | `Options`        | No       | string, JSON | Additional properties sent to Ollama (e.g., `temperature`, `num_ctx`). A full reference is available [here](https://docs.ollama.com/modelfile#valid-parameters-and-values). |
 
 **Example:**
@@ -82,15 +82,15 @@ This section defines the connections to *other* MCP servers. The server automati
 
 ### Stdio Options (Triggered by `Command`)
 
-| Option                   | Required | Type     | Description                                                                                                             |
-|--------------------------|----------|----------|-------------------------------------------------------------------------------------------------------------------------|
-| `Command`                | **Yes**  | string   | The executable to run (e.g., `npx`, `python`, `docker`).                                                                |
-| `Args`                   | No       | string[] | Array of command-line arguments to pass to the executable.                                                              |
-| `Env`                    | No       | dict     | Dictionary of custom environment variables to set.                                                                      |
-| `InheritEnv`             | No       | bool     | Whether to inherit the host environment variables (defaults to `true`).                                                 |
-| `Cwd`                    | No       | string   | The working directory where the command will be executed (defaults to the CWD of Agent MCP Server).                     |
-| `ShutdownTimeoutSeconds` | No       | double   | How long to wait for the server to gracefully shut down.                                                                |
-| `ToolNameFormat`         | No       | string   | Format string for the tools exposed to the agent. `{0}` is the server key, `{1}` is the tool name. (Default: `{0}_{1}`) |
+| Option                   | Required | Type     | Description                                                                                                                |
+|--------------------------|----------|----------|----------------------------------------------------------------------------------------------------------------------------|
+| `Command`                | **Yes**  | string   | The executable to run (e.g., `npx`, `python`, `docker`).                                                                   |
+| `Args`                   | No       | string[] | Array of command-line arguments to pass to the executable.                                                                 |
+| `Env`                    | No       | dict     | Dictionary of custom environment variables to set.                                                                         |
+| `InheritEnv`             | No       | bool     | Whether to inherit the host environment variables (defaults to `true`).                                                    |
+| `Cwd`                    | No       | string   | The working directory where the command will be executed (inherits the current working directory by default).              |
+| `ShutdownTimeoutSeconds` | No       | double   | How long to wait for the server to gracefully shut down (defaults to `5`).                                                 |
+| `ToolNameFormat`         | No       | string   | Format string for the tools exposed to the agent. `{0}` is the server key, `{1}` is the tool name (defaults to `{0}_{1}`). |
 
 **Example:**
 ```ini
@@ -109,17 +109,17 @@ ToolNameFormat = {1}
 
 ### HTTP Options (Triggered by `Endpoint`)
 
-| Option                              | Required | Type   | Description                                                              |
-|-------------------------------------|----------|--------|--------------------------------------------------------------------------|
-| `Endpoint`                          | **Yes**  | string | The URL endpoint of the HTTP MCP server.                                 |
-| `Headers`                           | No       | dict   | Dictionary of additional HTTP headers to send (e.g., for Authorization). |
-| `Mode`                              | No       | string | The transport mode: `Auto` (default), `StreamableHttp`, or `Sse`.        |
-| `SessionId`                         | No       | string | A specific session ID to use or resume.                                  |
-| `ConnectionTimeoutSeconds`          | No       | double | Connection establishment timeout.                                        |
-| `DefaultReconnectionIntervalSeconds`| No       | double | Interval between reconnection attempts.                                  |
-| `MaxReconnectionAttempts`           | No       | int    | Maximum number of times to try reconnecting.                             |
-| `OwnsSession`                       | No       | bool   | Determines if the client owns the session lifecycle.                     |
-| `ToolNameFormat`                    | No       | string | Format string for the tools exposed to the agent. (Default: `{0}_{1}`)   |
+| Option                              | Required | Type   | Description                                                               |
+|-------------------------------------|----------|--------|---------------------------------------------------------------------------|
+| `Endpoint`                          | **Yes**  | string | The URL endpoint of the HTTP MCP server.                                  |
+| `Headers`                           | No       | dict   | Dictionary of additional HTTP headers to send (e.g., for Authorization).  |
+| `Mode`                              | No       | string | The transport mode: `Auto` (default), `StreamableHttp`, or `Sse`.         |
+| `SessionId`                         | No       | string | A specific session ID to use or resume.                                   |
+| `ConnectionTimeoutSeconds`          | No       | double | Connection establishment timeout (defaults to `30`).                      |
+| `DefaultReconnectionIntervalSeconds`| No       | double | Interval between reconnection attempts (defaults to `1`).                 |
+| `MaxReconnectionAttempts`           | No       | int    | Maximum number of times to try reconnecting (defaults to `5`).            |
+| `OwnsSession`                       | No       | bool   | Determines if the client owns the session lifecycle (defaults to `true`). |
+| `ToolNameFormat`                    | No       | string | Format string for the tools exposed to the agent (defaults to `{0}_{1}`). |
 
 **Example:**
 ```ini
@@ -141,18 +141,18 @@ ToolNameFormat = {0}-{1}
 
 This section defines the AI agents that are dynamically exposed to your parent MCP client via the `agent` tool.
 
-| Option                           | Required | Type     | Description                                                                            |
-|----------------------------------|----------|----------|----------------------------------------------------------------------------------------|
-| `Provider`                       | **Yes**  | string   | The key of a configured provider (from the `Providers` section).                       |
-| `Model`                          | **Yes**  | string   | The LLM model name to use (e.g., `qwen3.8:27b`, `claude-fable-5-1`).                   |
-| `Description`                    | No       | string   | The description of this agent, shown to the parent LLM deciding when to use it.        |
-| `SystemPrompt`                   | No       | string   | The core instruction set guiding the agent's behavior.                                 |
-| `ToolCallTaskFinishPromptFormat` | No       | string   | Format string injected when an async MCP task finishes. `{0}` is the Task ID.          |
-| `MaxOutputTokens`                | No       | int      | Limit for the maximum number of tokens generated by the agent.                         |
-| `Mcp`                            | No       | string[] | Array of downstream MCP server keys this agent is allowed to access.                   |
-| `DefaultToolPolicy`              | No       | string   | The default behavior when the agent calls a tool: `Ask` (default), `Allow`, or `Deny`. |
-| `AutoApproveTools`               | No       | string[] | List of glob/regex patterns for tools that are automatically approved.                 |
-| `AutoDenyTools`                  | No       | string[] | List of glob/regex patterns for tools that are automatically denied.                   |
+| Option                           | Required | Type     | Description                                                                                                                                             |
+|----------------------------------|----------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Provider`                       | **Yes**  | string   | The key of a configured provider (from the `Providers` section).                                                                                        |
+| `Model`                          | **Yes**  | string   | The LLM model name to use (e.g., `qwen3.8:27b`, `claude-fable-5-1`).                                                                                    |
+| `Description`                    | No       | string   | The description of this agent, shown to the parent LLM deciding when to use it.                                                                         |
+| `SystemPrompt`                   | No       | string   | The core instruction set guiding the agent's behavior.                                                                                                  |
+| `ToolCallTaskFinishPromptFormat` | No       | string   | Format string injected when an async MCP task finishes. `{0}` is the Task ID. (defaults to `Background task for tool call {0} has finished. Result:\n`) |
+| `MaxOutputTokens`                | No       | int      | Limit for the maximum number of tokens generated by the agent (defaults to no limit).                                                                   |
+| `Mcp`                            | No       | string[] | Array of downstream MCP server keys this agent is allowed to access (from the `Mcp` section).                                                           |
+| `DefaultToolPolicy`              | No       | string   | The default behavior when the agent calls a tool: `Ask` (default), `Allow`, or `Deny`.                                                                  |
+| `AutoApproveTools`               | No       | string[] | List of glob/regex patterns for tools that are automatically approved.                                                                                  |
+| `AutoDenyTools`                  | No       | string[] | List of glob/regex patterns for tools that are automatically denied.                                                                                    |
 
 > **Note on Regex vs. Glob:** In `AutoApproveTools` and `AutoDenyTools`, standard strings are treated as globs (e.g., `filesystem_read_*`). If you wrap the string in forward slashes, it is evaluated as a regular expression (e.g., `/^filesystem_read_/`).
 
