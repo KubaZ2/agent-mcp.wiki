@@ -1,13 +1,11 @@
-# Configuration Guide
-
-Agent MCP Server is highly customizable and can be configured using an `.ini` file, a `.json` file, environment variables, or even CLI args. The preferred way is via a configuration file. You can specify it when starting the server via the `--config` parameter (e.g., `--config config.ini`).
+Agent MCP Server is highly customizable. The preferred and most common way to configure it is via a configuration file (such as `.ini` or `.json`). You can specify this file when starting the server using the `--config` parameter (e.g., `--config config.ini`). This guide will focus on the `.ini` format. See the **[JSON Configuration](#json-configuration)** section for details on using a `.json` file instead.
 
 The configuration is divided into three main sections:
 1. **Providers**: Your Large Language Model (LLM) backends.
 2. **Mcp**: Downstream MCP servers you want to connect to.
 3. **Agents**: The specialized agents exposed to the parent MCP client.
 
----
+> **While configuration files are recommended for base setup, you can also override any of these settings dynamically using Environment Variables or CLI arguments. See the **[Dynamic Configuration Methods](#dynamic-configuration-methods)** section for details.**
 
 ## 1. Providers (`Providers`)
 
@@ -183,4 +181,86 @@ AutoApproveTools:0 = filesystem_read_*
 AutoApproveTools:1 = /^filesystem_list_/
 # Strictly forbid moving files, regardless of user prompt
 AutoDenyTools:0 = filesystem_move_*
+```
+
+## Configuration Methods
+
+### INI Configuration
+
+The `.ini` format is the most common and recommended way to configure the server. It is easy to read and write, and supports sections and key-value pairs.
+
+**Example:*
+```ini
+[Providers:my-local-ollama]
+Type = ollama
+Options = {"num_ctx": 16384}
+
+[Mcp:filesystem]
+Command = npx
+Args:0 = -y
+Args:1 = @modelcontextprotocol/server-filesystem
+Args:2 = /home/myuser/projects
+
+[Agents:researcher]
+Provider = my-local-ollama
+Model = gemma4:12b
+Mcp:0 = filesystem
+AutoApproveTools:0 = filesystem_read_*
+AutoApproveTools:1 = /^filesystem_list_/
+```
+
+### JSON Configuration
+
+While `.ini` files are generally easier to read and write, you can also use a `.json` file for configuration. The structure is similar to the `.ini` format, but uses JSON syntax.
+
+**Example:**
+```json
+{
+  "Providers": {
+    "my-local-ollama": {
+      "Type": "ollama"
+      "Options": "{\"num_ctx\": 16384}"
+    }
+  },
+  "Mcp": {
+    "filesystem": {
+      "Command": "npx",
+      "Args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/myuser/projects"]
+    }
+  },
+  "Agents": {
+    "researcher": {
+      "Provider": "my-local-ollama",
+      "Model": "gemma4:12b",
+      "Mcp": ["filesystem"],
+      "AutoApproveTools": ["filesystem_read_*", "/^filesystem_list_/"]
+    }
+  }
+}
+```
+
+### Dynamic Configuration Methods
+
+While an `.ini` or `.json` file is great for defining your baseline topology (providers, servers, and agents), you might not want to hardcode sensitive information like API keys, or you may need to override specific settings in different environments.
+
+You can easily mix and match configuration methods. The server will merge them together, allowing you to use a config file for static routing and dynamic inputs for secrets.
+
+#### Environment Variables
+You can override or set any configuration value using environment variables. Because environment variables don't naturally support nested structures, use a double underscore (`__`) to traverse the hierarchy defined in the sections above.
+
+For example, to securely set the `ApiKey` for the Anthropic provider named `claude` without putting it in your config file:
+```bash
+export Providers__claude__ApiKey="sk-ant-your-key"
+```
+
+To dynamically add an item to an array (like the `AutoApproveTools` list for an agent named `coder`), use the array index number:
+```bash
+export Agents__coder__AutoApproveTools__0="filesystem_read_*"
+```
+
+#### Command Line Arguments
+Similarly, you can pass individual settings directly when running the server. Use a colon (`:`) to define the configuration hierarchy on the fly.
+
+```bash
+agent-mcp-server --config config.ini --Providers:my-openai:ApiKey "sk-proj-your-key"
 ```
