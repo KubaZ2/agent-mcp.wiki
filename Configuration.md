@@ -212,7 +212,8 @@ By default, the server listens on `http://localhost:5000`. You can change this f
 [Server:Endpoints:Http]
 Url = http://0.0.0.0:1234
 
-# Note that you can also define multiple endpoints. The Http or MyAwesomeEndpoint section names are arbitrary, but must be unique.
+# Note that you can also define multiple endpoints.
+# The Http or MyAwesomeEndpoint section names are arbitrary, but must be unique.
 [Server:Endpoints:MyAwesomeEndpoint]
 Url = http://localhost:5678
 ```
