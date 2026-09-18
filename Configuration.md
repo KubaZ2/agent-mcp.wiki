@@ -189,7 +189,7 @@ AutoDenyTools:0 = filesystem_move_*
 
 The `.ini` format is the most common and recommended way to configure the server. It is easy to read and write, and supports sections and key-value pairs.
 
-**Example:*
+**Example:**
 ```ini
 [Providers:my-local-ollama]
 Type = ollama
