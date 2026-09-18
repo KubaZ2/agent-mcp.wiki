@@ -26,7 +26,7 @@ Use this provider for OpenAI or APIs that are OpenAI-compatible (like LMStudio, 
 ```ini
 [Providers:my-openai]
 Type = openai
-ApiKey = sk-proj-your-key
+ApiKey = sk-your-openai-api-key
 TimeoutSeconds = 120
 
 [Providers:local-openai]
@@ -49,7 +49,7 @@ Use this provider for Anthropic or APIs that are Anthropic-compatible.
 ```ini
 [Providers:claude]
 Type = anthropic
-ApiKey = sk-ant-your-key
+ApiKey = sk-your-anthropic-api-key
 TimeoutSeconds = 60.5
 ```
 
@@ -66,7 +66,7 @@ Use this provider for Ollama instances. Ollama supports passing additional dicti
 
 **Example:**
 ```ini
-[Providers:my-ollama]
+[Providers:my-local-ollama]
 Type = ollama
 TimeoutSeconds = 300
 Options = {"temperature": 0.7, "num_ctx": 16384}
@@ -250,7 +250,7 @@ You can override or set any configuration value using environment variables. Bec
 
 For example, to securely set the `ApiKey` for the Anthropic provider named `claude` without putting it in your config file:
 ```bash
-export Providers__claude__ApiKey="sk-ant-your-key"
+export Providers__claude__ApiKey="sk-your-anthropic-api-key"
 ```
 
 To dynamically add an item to an array (like the `AutoApproveTools` list for an agent named `coder`), use the array index number:
@@ -262,5 +262,5 @@ export Agents__coder__AutoApproveTools__0="filesystem_read_*"
 Similarly, you can pass individual settings directly when running the server. Use a colon (`:`) to define the configuration hierarchy on the fly.
 
 ```bash
-agent-mcp-server --config config.ini --Providers:my-openai:ApiKey "sk-proj-your-key"
+agent-mcp-server --config config.ini --Providers:my-openai:ApiKey "sk-your-openai-api-key"
 ```
