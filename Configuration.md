@@ -64,6 +64,11 @@ Use this provider for Ollama instances. Ollama supports passing additional dicti
 | `TimeoutSeconds` | No       | double       | HTTP client timeout in seconds for LLM requests (defaults to `1024`).                                                                                                       |
 | `Options`        | No       | string, JSON | Additional properties sent to Ollama (e.g., `temperature`, `num_ctx`). A full reference is available [here](https://docs.ollama.com/modelfile#valid-parameters-and-values). |
 
+> **NOTE:** The `Options` field must be a stringified JSON object to preserve strict value types for Ollama. If using a `.json` configuration file, a nested object will not work. You must use an escaped string:
+> ```json
+> "Options": "{\"temperature\": 0.7, \"num_ctx\": 16384}"
+> ```
+
 **Example:**
 ```ini
 [Providers:my-local-ollama]
