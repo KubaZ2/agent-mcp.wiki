@@ -218,7 +218,7 @@ While `.ini` files are generally easier to read and write, you can also use a `.
 {
   "Providers": {
     "my-local-ollama": {
-      "Type": "ollama"
+      "Type": "ollama",
       "Options": "{\"num_ctx\": 16384}"
     }
   },
