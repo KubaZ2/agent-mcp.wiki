@@ -77,8 +77,6 @@ TimeoutSeconds = 300
 Options = {"temperature": 0.7, "num_ctx": 16384}
 ```
 
----
-
 ## 2. Downstream MCP Servers (`Mcp`)
 
 This section defines the connections to *other* MCP servers. The server automatically detects whether you are configuring a `stdio` (command-line based) or an `http` (network based) MCP server based on the presence of the `Command` or `Endpoint` property.
@@ -137,8 +135,6 @@ MaxReconnectionAttempts = 3
 OwnsSession = true
 ToolNameFormat = {0}-{1}
 ```
-
----
 
 ## 3. Agents (`Agents`)
 
