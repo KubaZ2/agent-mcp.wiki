@@ -92,6 +92,7 @@ This section defines the connections to *other* MCP servers. The server automati
 | `Cwd`                    | No       | string   | The working directory where the command will be executed (inherits the current working directory by default).              |
 | `ShutdownTimeoutSeconds` | No       | double   | How long to wait for the server to gracefully shut down (defaults to `5`).                                                 |
 | `ToolNameFormat`         | No       | string   | Format string for the tools exposed to the agent. `{0}` is the server key, `{1}` is the tool name (defaults to `{0}_{1}`). |
+| `FailurePolicy`          | No       | string   | Policy for handling server startup failures: `Skip` (default), `Fail`                                                      |
 
 **Example:**
 ```ini
@@ -106,21 +107,23 @@ Cwd = /home/myuser
 ShutdownTimeoutSeconds = 5.0
 # Prevents prefixing tools with 'filesystem_', keeping their original names
 ToolNameFormat = {1}
+FailurePolicy = Fail
 ```
 
 ### HTTP Options (Triggered by `Endpoint`)
 
-| Option                              | Required | Type   | Description                                                               |
-|-------------------------------------|----------|--------|---------------------------------------------------------------------------|
-| `Endpoint`                          | **Yes**  | string | The URL endpoint of the HTTP MCP server.                                  |
-| `Headers`                           | No       | dict   | Dictionary of additional HTTP headers to send (e.g., for Authorization).  |
-| `Mode`                              | No       | string | The transport mode: `Auto` (default), `StreamableHttp`, or `Sse`.         |
-| `SessionId`                         | No       | string | A specific session ID to use or resume.                                   |
-| `ConnectionTimeoutSeconds`          | No       | double | Connection establishment timeout (defaults to `30`).                      |
-| `DefaultReconnectionIntervalSeconds`| No       | double | Interval between reconnection attempts (defaults to `1`).                 |
-| `MaxReconnectionAttempts`           | No       | int    | Maximum number of times to try reconnecting (defaults to `5`).            |
-| `OwnsSession`                       | No       | bool   | Determines if the client owns the session lifecycle (defaults to `true`). |
-| `ToolNameFormat`                    | No       | string | Format string for the tools exposed to the agent (defaults to `{0}_{1}`). |
+| Option                               | Required | Type   | Description                                                                                                                |
+|--------------------------------------|----------|--------|----------------------------------------------------------------------------------------------------------------------------|
+| `Endpoint`                           | **Yes**  | string | The URL endpoint of the HTTP MCP server.                                                                                   |
+| `Headers`                            | No       | dict   | Dictionary of additional HTTP headers to send (e.g., for Authorization).                                                   |
+| `Mode`                               | No       | string | The transport mode: `Auto` (default), `StreamableHttp`, or `Sse`.                                                          |
+| `SessionId`                          | No       | string | A specific session ID to use or resume.                                                                                    |
+| `ConnectionTimeoutSeconds`           | No       | double | Connection establishment timeout (defaults to `30`).                                                                       |
+| `DefaultReconnectionIntervalSeconds` | No       | double | Interval between reconnection attempts (defaults to `1`).                                                                  |
+| `MaxReconnectionAttempts`            | No       | int    | Maximum number of times to try reconnecting (defaults to `5`).                                                             |
+| `OwnsSession`                        | No       | bool   | Determines if the client owns the session lifecycle (defaults to `true`).                                                  |
+| `ToolNameFormat`                     | No       | string | Format string for the tools exposed to the agent. `{0}` is the server key, `{1}` is the tool name (defaults to `{0}_{1}`). |
+| `FailurePolicy`                      | No       | string | Policy for handling server startup failures: `Skip` (default), `Fail`                                                      |
 
 **Example:**
 ```ini
@@ -134,6 +137,7 @@ DefaultReconnectionIntervalSeconds = 5.0
 MaxReconnectionAttempts = 3
 OwnsSession = true
 ToolNameFormat = {0}-{1}
+FailurePolicy = Fail
 ```
 
 ## 3. Agents (`Agents`)
